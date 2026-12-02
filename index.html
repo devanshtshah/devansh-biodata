@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devansh Shah</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: a personal "patrika". Left-aligned dossier with a label rail, arched (jharokha) photo frames woven through the story, one softly tinted section. Single light look. */
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --paper-2: #f6f4ef;
+  --ink: #1d2140;
+  --ink-soft: #5a5d72;
+  --rule: #e6e2d9;
+  --madder: #a3362b;
+  --haldi: #c98a1c;
+  --band: #f7f5f0;
+  --ph-bg: #fbefd2;
+  --display: "Rozha One", "Bodoni Moda", Georgia, serif;
+  --body: "Mukta", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 1.075rem; line-height: 1.65; font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; line-height: 1.1; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--haldi); outline-offset: 3px; border-radius: 2px; }
+
+/* placeholder marker: anything still to be filled in */
+.ph { background: var(--ph-bg); border-bottom: 1px dashed var(--haldi); padding: 0 .25em; border-radius: 2px; }
+
+/* top bar */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule);
+}
+.bar .wrap { display: flex; align-items: center; gap: 1.5rem; height: 52px; }
+.mono { font-family: var(--display); font-size: 1.25rem; color: var(--madder); text-decoration: none; flex: none; }
+.bar nav { display: flex; gap: 1.25rem; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.bar nav::-webkit-scrollbar { display: none; }
+.bar nav a { text-decoration: none; font-size: .9rem; color: var(--ink-soft); white-space: nowrap; }
+.bar nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2.5rem, 6vw, 4.5rem); }
+.hero .wrap { display: grid; grid-template-columns: 1.25fr .9fr; gap: clamp(2rem, 6vw, 5rem); align-items: end; }
+.eyebrow { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--madder); font-weight: 500; }
+.hero h1 { font-size: clamp(3.4rem, 10vw, 6.6rem); margin-top: .6rem; letter-spacing: -.01em; }
+.creds { margin-top: .5rem; color: var(--ink-soft); font-size: 1.05rem; letter-spacing: .04em; }
+.lede { margin-top: 1.4rem; max-width: 36ch; font-size: 1.2rem; font-weight: 300; }
+.facts { margin-top: 2.2rem; display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: .2rem 2.2rem; }
+.facts div { display: flex; flex-direction: column; }
+.facts dt { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.facts dd { margin: 0; font-size: 1.05rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* jharokha arch frame */
+.arch {
+  position: relative; aspect-ratio: 4 / 5; max-width: 100%;
+  border-radius: 50% 50% 6px 6px / 40% 40% 6px 6px;
+  background: var(--paper-2); overflow: hidden;
+  display: grid; place-items: center;
+}
+.arch::after {
+  content: ""; position: absolute; inset: 10px;
+  border: 1px solid var(--haldi); opacity: .55;
+  border-radius: inherit; pointer-events: none;
+}
+.arch img { width: 100%; height: 100%; object-fit: cover; }
+.arch .empty { text-align: center; color: var(--ink-soft); font-size: .85rem; padding: 0 1rem; }
+.arch .empty b { display: block; font-family: var(--display); font-weight: 400; font-size: 2.6rem; color: var(--rule); line-height: 1; margin-bottom: .4rem; }
+.hero .arch { width: min(100%, 360px); justify-self: end; }
+
+/* sections */
+section.s { border-top: 1px solid var(--rule); padding-block: clamp(2.75rem, 6vw, 4.5rem); scroll-margin-top: 60px; }
+.s .wrap { display: grid; grid-template-columns: 210px 1fr; gap: 1.5rem clamp(2rem, 5vw, 4rem); }
+.s h2 { font-size: clamp(1.9rem, 3.4vw, 2.4rem); }
+.s .rail p { margin-top: .6rem; color: var(--ink-soft); font-size: .95rem; max-width: 22ch; }
+.body { min-width: 0; }
+.prose p + p { margin-top: 1rem; }
+.prose { max-width: 62ch; font-size: 1.12rem; }
+
+/* about: text beside two overlapping photos */
+.about { display: grid; grid-template-columns: 1fr 250px; gap: 2.5rem; align-items: start; }
+.pair { position: relative; padding-bottom: 3.5rem; }
+.pair .arch:first-child { width: 82%; }
+.pair .arch:last-child { position: absolute; right: 0; bottom: 0; width: 52%; border: 5px solid var(--paper); box-sizing: content-box; }
+
+/* places called home */
+.route { margin-top: 2.5rem; }
+.route h3 { font-family: var(--body); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
+.route ol { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+.route ol::before { content: ""; position: absolute; left: 0; right: 12%; top: 5px; border-top: 1px dashed var(--haldi); transform-origin: left; }
+.route li { position: relative; padding-top: 1.3rem; min-width: 0; }
+.route li::before { content: ""; position: absolute; left: 0; top: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 2px solid var(--madder); }
+.route li:last-child::before { background: var(--madder); }
+.route strong { display: block; font-weight: 600; }
+.route span { color: var(--ink-soft); font-size: .92rem; }
+
+/* label / value list */
+.kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; margin: 0; }
+.kv div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding-block: .8rem; border-bottom: 1px solid var(--rule); }
+.kv dt { color: var(--ink-soft); font-size: .95rem; }
+.kv dd { margin: 0; font-weight: 500; min-width: 0; }
+
+/* education & work: two short columns */
+.ew { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2rem 3.5rem; }
+.ew-h { font-family: var(--body); font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--madder); font-weight: 500; }
+.ew-list { list-style: none; margin: .6rem 0 0; padding: 0; }
+.ew-list li { padding-block: .85rem; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; }
+.ew-list b { font-weight: 600; font-size: 1.1rem; }
+.ew-list span { color: var(--ink-soft); }
+.ew-list em { font-style: normal; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--haldi); margin-top: .2rem; }
+
+/* family */
+.parents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--rule); }
+.person .rel { font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--madder); font-weight: 500; }
+.person .nm { font-family: var(--display); font-size: 1.55rem; line-height: 1.2; margin-top: .3rem; }
+.person .oc { color: var(--ink-soft); margin-top: .2rem; }
+.grand { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 2rem; }
+.grand h3 { font-family: var(--body); font-weight: 600; font-size: 1rem; }
+.grand p { margin-top: .3rem; }
+.grand .sub { color: var(--ink-soft); font-size: .92rem; }
+
+/* interests: each with its own photo */
+.likes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.likes > div { border-top: 2px solid var(--ink); padding-top: 1rem; }
+.likes h3 { font-family: var(--body); font-weight: 600; font-size: 1.1rem; }
+.likes p { color: var(--ink-soft); margin-top: .25rem; }
+
+/* looking for: the one tinted section */
+.band { background: var(--band); }
+.band .prose { font-size: 1.22rem; font-weight: 300; }
+.band ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 2.5rem; max-width: 46rem; }
+.band li { padding-left: 1.4rem; position: relative; }
+.band li::before { content: ""; position: absolute; left: 0; top: .78em; width: .55rem; height: 1px; background: var(--madder); }
+
+/* closing line */
+.close { padding-block: clamp(3rem, 8vw, 5.5rem); text-align: left; }
+.close p { font-family: var(--display); font-size: clamp(1.8rem, 4.4vw, 3rem); line-height: 1.2; max-width: 22ch; text-wrap: balance; }
+.close p em { font-style: normal; color: var(--madder); }
+
+/* contact */
+.contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
+.contact .rel { font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--madder); font-weight: 500; }
+.contact .nm { font-weight: 600; margin-top: .25rem; }
+.contact .row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-top: .2rem; }
+.contact .num { font-variant-numeric: tabular-nums; font-size: 1.15rem; user-select: all; }
+.copy { font: inherit; font-size: .8rem; background: none; border: 0; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; }
+.addr { margin-top: 2rem; color: var(--ink-soft); }
+.addr b { color: var(--ink); font-weight: 500; }
+
+footer { border-top: 1px solid var(--rule); padding-block: 2rem 3rem; color: var(--ink-soft); font-size: .9rem; }
+
+/* motion: hero settles in on load; lower sections rise gently as they scroll into view */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .hero .creds, .hero .lede, .hero .facts, .hero .arch { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .creds { animation-delay: .08s; }
+  .hero .lede { animation-delay: .16s; }
+  .hero .facts { animation-delay: .24s; }
+  .hero .arch { animation-delay: .1s; }
+  @keyframes rise { from { transform: translateY(14px); opacity: .001; } to { transform: none; opacity: 1; } }
+
+  .js .rv { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .rv.pre { opacity: 0; transform: translateY(18px); }
+  .js .route.pre ol::before { transform: scaleX(0); }
+  .js .route ol::before { transition: transform 1.4s cubic-bezier(.3,.6,.2,1) .2s; }
+}
+
+/* opening card */
+.intro {
+  position: fixed; inset: 0; z-index: 50; background: var(--paper);
+  display: grid; place-items: center;
+  padding: max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  transition: opacity .7s ease .15s, visibility 0s linear .85s;
+}
+.intro.gone { opacity: 0; visibility: hidden; }
+.intro-card {
+  width: min(100%, 340px); aspect-ratio: 3 / 4.2; position: relative;
+  border-radius: 50% 50% 8px 8px / 34% 34% 8px 8px;
+  background: var(--paper-2); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 2rem 1.5rem; gap: .5rem;
+  transition: transform .9s cubic-bezier(.6,0,.2,1), opacity .6s ease .2s;
+}
+.intro-card::after { content: ""; position: absolute; inset: 12px; border: 1px solid var(--haldi); opacity: .6; border-radius: inherit; pointer-events: none; }
+.intro.gone .intro-card { transform: scale(1.6); opacity: 0; }
+.intro-card .eyebrow { margin-top: 1.5rem; }
+.intro-card h2 { font-size: clamp(2.4rem, 11vw, 3rem); }
+.intro-card .creds { margin: 0; font-size: .95rem; }
+.open-btn {
+  margin-top: 1.4rem; font: inherit; font-weight: 500; font-size: 1rem; letter-spacing: .04em;
+  color: var(--paper); background: var(--ink); border: 0; border-radius: 999px;
+  padding: .7rem 1.8rem; min-height: 44px; cursor: pointer; position: relative; z-index: 1;
+}
+.open-btn:hover { background: var(--madder); }
+html.locked, html.locked body { overflow: hidden; }
+
+/* photo viewer */
+.arch.zoomable { cursor: zoom-in; }
+.viewer {
+  position: fixed; inset: 0; z-index: 60; background: color-mix(in srgb, var(--ink) 88%, transparent);
+  display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  cursor: zoom-out;
+}
+.viewer img { max-width: 100%; max-height: 88vh; border-radius: 6px; object-fit: contain; }
+.viewer button { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); min-width: 44px; min-height: 44px; font: inherit; font-size: .95rem; color: var(--paper); background: transparent; border: 1px solid color-mix(in srgb, var(--paper) 50%, transparent); border-radius: 999px; padding: 0 1rem; cursor: pointer; }
+
+/* closing line, word by word */
+.close .w { display: inline-block; transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.js .close .pre .w { opacity: 0; transform: translateY(.35em); }
+.js .close .rv.pre { opacity: 1; transform: none; }
+
+/* whatsapp link */
+.wa { font-size: .85rem; color: var(--ink); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: .25rem .85rem; min-height: 36px; display: inline-flex; align-items: center; }
+.wa:hover { border-color: var(--ink-soft); }
+
+/* narrow screens */
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero .arch { justify-self: start; width: min(100%, 300px); order: -1; }
+  .s .wrap { grid-template-columns: 1fr; }
+  .s .rail p { max-width: none; }
+  .about { grid-template-columns: 1fr; }
+  .pair { max-width: 300px; }
+  .kv { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: repeat(2, auto); gap: .9rem 2.5rem; }
+  .parents, .grand, .contacts, .band ul, .ew { grid-template-columns: 1fr; gap: 1.4rem; }
+  .likes { grid-template-columns: 1fr; gap: 2.2rem; }
+  .route ol { grid-template-columns: 1fr; row-gap: 1.1rem; }
+  .route ol::before { left: 5px; right: auto; top: .55rem; bottom: 1.6rem; border-top: 0; border-left: 1px dashed var(--haldi); transform-origin: top; }
+  .route li { padding-top: 0; padding-left: 1.7rem; }
+  .route li::before { top: .45rem; }
+  .route strong { display: inline; margin-right: .5rem; }
+  .js .route.pre ol::before { transform: scaleY(0); }
+}
+@media (max-width: 600px) {
+  body { font-size: 1.02rem; }
+  .hero { padding-block: 1.75rem 2.5rem; }
+  .hero .arch { width: min(78%, 280px); }
+  .hero h1 { font-size: clamp(3rem, 15vw, 4rem); }
+  .lede { font-size: 1.1rem; }
+  section.s { padding-block: 2.5rem; }
+  .s .wrap { gap: 1rem; }
+  .prose { font-size: 1.05rem; }
+  .pair { max-width: 260px; margin-top: .5rem; }
+  .facts dt { font-size: .7rem; }
+  .close p { font-size: 1.9rem; }
+  .band .prose { font-size: 1.1rem; }
+  .bar nav a { padding-block: .6rem; }
+}
+@media (max-width: 420px) {
+  .kv div { grid-template-columns: 7.5rem 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mono" href="#top" aria-label="Back to top">DS</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#details">Details</a>
+      <a href="#work">Work &amp; education</a>
+      <a href="#family">Family</a>
+      <a href="#interests">Interests</a>
+      <a href="#looking">Looking for</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Marriage biodata</p>
+        <h1>Devansh Shah</h1>
+        <p class="creds">CA (India) · CPA (USA) · MS Finance (UIUC)</p>
+        <p class="lede">Investment banker in Chicago. Born in Vadodara, raised in Mumbai, and close to my family wherever I am.</p>
+        <dl class="facts">
+          <div><dt>Age</dt><dd>26</dd></div>
+          <div><dt>Height</dt><dd>5′10″</dd></div>
+          <div><dt>Currently located</dt><dd>Chicago, USA</dd></div>
+          <div><dt>Community</dt><dd>Gujarati Vaishnav</dd></div>
+        </dl>
+      </div>
+      <div class="arch" role="img" aria-label="Portrait photo placeholder">
+        <div class="empty"><b>DS</b>Main portrait</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="about">
+    <div class="wrap">
+      <div class="rail"><h2>About me</h2><p>In my own words.</p></div>
+      <div class="body">
+        <div class="about">
+          <div class="prose rv">
+            <p>I was born in Vadodara and grew up in Mumbai, in a home where family always came first. I became a Chartered Accountant at 22, spent a few years at PwC, and then moved to the US for a Master's in Finance at the University of Illinois. Today I work in investment banking in Chicago.</p>
+            <p>Work keeps me busy, but I make time for the things that keep me grounded: a long run, a new place to explore, and regular calls home. My parents and grandparents taught me that honesty, hard work and respect for elders matter more than any title, and I try to live that way.</p>
+            <p>I'm looking for a partner I can be a friend to first, someone to build a warm, simple and happy home with, close to both our families.</p>
+          </div>
+          <div class="pair rv" aria-label="Photo placeholders">
+            <div class="arch"><div class="empty"><b>1</b>Traditional</div></div>
+            <div class="arch"><div class="empty"><b>2</b>Travel candid</div></div>
+          </div>
+        </div>
+        <div class="route rv">
+          <h3>Places I've called home</h3>
+          <ol>
+            <li><strong>Vadodara</strong><span>Born, 2000</span></li>
+            <li><strong>Mumbai</strong><span>School, college, CA</span></li>
+            <li><strong>Champaign, IL</strong><span>Master's, 2024–25</span></li>
+            <li><strong>Chicago</strong><span>Home now</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="details">
+    <div class="wrap">
+      <div class="rail"><h2>Details</h2><p>The basics, in one place.</p></div>
+      <div class="body rv">
+        <dl class="kv">
+          <div><dt>Date of birth</dt><dd>19 August 2000</dd></div>
+          <div><dt>Time of birth</dt><dd><span class="ph">hh:mm am/pm</span></dd></div>
+          <div><dt>Place of birth</dt><dd>Vadodara, Gujarat</dd></div>
+          <div><dt>Height</dt><dd>5′10″</dd></div>
+          <div><dt>Native place</dt><dd>Khambhat, Gujarat</dd></div>
+          <div><dt>Religion</dt><dd>Hindu, Vaishnav</dd></div>
+          <div><dt>Community</dt><dd>Gujarati Vaishnav</dd></div>
+          <div><dt>Diet</dt><dd>Vegetarian</dd></div>
+          <div><dt>Languages</dt><dd>Gujarati, Hindi, English, Marathi</dd></div>
+          <div><dt>Currently located</dt><dd>Chicago, USA</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="work">
+    <div class="wrap">
+      <div class="rail"><h2>Work &amp; education</h2><p>Career and qualifications.</p></div>
+      <div class="body">
+        <div class="ew rv">
+          <div>
+            <h3 class="ew-h">Work</h3>
+            <ul class="ew-list">
+              <li><b>Investment Banking Analyst</b><span>Ravinia Capital, Chicago</span><em>Current</em></li>
+              <li><b>Associate</b><span>PwC, Mumbai</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="ew-h">Education</h3>
+            <ul class="ew-list">
+              <li><b>MS in Finance</b><span>University of Illinois Urbana-Champaign, USA</span></li>
+              <li><b>Certified Public Accountant (CPA)</b><span>USA</span></li>
+              <li><b>Chartered Accountant (CA)</b><span>Institute of Chartered Accountants of India</span></li>
+              <li><b>CFA Level I</b><span>CFA Institute</span></li>
+              <li><b>B.Com</b><span>H.R. College of Commerce &amp; Economics, Mumbai</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="family">
+    <div class="wrap">
+      <div class="rail"><h2>Family</h2><p>The people I grew up with.</p></div>
+      <div class="body rv">
+        <div class="parents">
+          <div class="person"><div class="rel">Father</div><div class="nm">Tushar Manharlal Shah</div><div class="oc">Businessman (Mechanical Engineer)</div></div>
+          <div class="person"><div class="rel">Mother</div><div class="nm">Krishna Tushar Shah</div><div class="oc">Homemaker</div></div>
+        </div>
+        <div class="grand">
+          <div>
+            <h3>Grandparents, father's side</h3>
+            <p>Manharlal Keshavlal Dudhara<br>Pratima Manharlal Dudhara</p>
+          </div>
+          <div>
+            <h3>Grandparents, mother's side</h3>
+            <p>Rajendra Shah<br>Kamal Rajendra Shah</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="interests">
+    <div class="wrap">
+      <div class="rail"><h2>Outside work</h2><p>How I spend my free time.</p></div>
+      <div class="body">
+        <div class="likes">
+          <div class="rv"><h3>Travel &amp; backpacking</h3><p>Moving from Mumbai to the US made me love discovering new places. Give me a backpack and a loose plan.</p></div>
+          <div class="rv"><h3>Running</h3><p>Early morning runs clear my head. The Chicago lakefront has made me a regular, and a full marathon is on my list.</p></div>
+          <div class="rv"><h3>Home &amp; festivals</h3><p>Navratri garba, Diwali at home in Mumbai, and long dinners with family are the days I look forward to most.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s band" id="looking">
+    <div class="wrap">
+      <div class="rail"><h2>Looking for</h2><p>What I hope to find.</p></div>
+      <div class="body rv">
+        <p class="prose">Someone kind, grounded and curious, with her own goals and a good sense of humour. A partner who values family as much as I do and would enjoy building a life together, at home and on the road.</p>
+        <ul>
+          <li>Age 23 to 27</li>
+          <li>Graduate or above, working professional</li>
+          <li>Vegetarian</li>
+          <li>Happy to settle in the US</li>
+          <li>Close to her family, respectful of both</li>
+          <li>Shared values matter more than background</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap rv">
+      <p>If this feels right, our families would be <em>happy to talk.</em></p>
+    </div>
+  </section>
+
+  <section class="s" id="contact">
+    <div class="wrap">
+      <div class="rail"><h2>Contact</h2></div>
+      <div class="body">
+        <div class="contacts">
+          <div class="contact"><div class="rel">Father</div><div class="nm">Tushar Shah</div><div class="row"><span class="num" id="c1">+91 93229 96736</span><button class="copy" type="button" data-copy="c1">Copy</button><a class="wa" href="https://wa.me/919322996736" target="_blank" rel="noopener">WhatsApp</a></div></div>
+          <div class="contact"><div class="rel">Mother</div><div class="nm">Krishna Shah</div><div class="row"><span class="num" id="c2">+91 99670 66787</span><button class="copy" type="button" data-copy="c2">Copy</button><a class="wa" href="https://wa.me/919967066787" target="_blank" rel="noopener">WhatsApp</a></div></div>
+        </div>
+        <p class="addr">Family residence: <b>Kandivali, Mumbai</b></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Devansh Shah · Marriage biodata</div>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.dataset.copy);
+      var text = el.textContent.trim();
+      function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      }
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (err) { fallback(); }
+    });
+  });
+
+
+  // Opening card: built by script so the page still works if scripts are off.
+  (function () {
+    var seen = false;
+    try { seen = sessionStorage.getItem('ds-opened') === '1'; } catch (e) {}
+    if (seen) return;
+    var intro = document.createElement('div');
+    intro.className = 'intro';
+    intro.setAttribute('role', 'dialog');
+    intro.setAttribute('aria-label', 'Welcome');
+    intro.innerHTML = '<div class="intro-card"><p class="eyebrow">Marriage biodata</p><h2>Devansh Shah</h2><p class="creds">CA (India) · CPA (USA) · MS Finance (UIUC)</p><button class="open-btn" type="button">Open</button></div>';
+    document.body.appendChild(intro);
+    document.documentElement.classList.add('locked');
+    var btn = intro.querySelector('.open-btn');
+    try { btn.focus({ preventScroll: true }); } catch (e) {}
+    function open() {
+      if (intro.classList.contains('gone')) return;
+      intro.classList.add('gone');
+      document.documentElement.classList.remove('locked');
+      try { sessionStorage.setItem('ds-opened', '1'); } catch (e) {}
+      setTimeout(function () { intro.remove(); }, 1000);
+    }
+    btn.addEventListener('click', open);
+    intro.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') open(); });
+  })();
+
+  // Tap a photo to see it larger.
+  (function () {
+    var viewer = null, last = null;
+    function close() { if (!viewer) return; viewer.remove(); viewer = null; document.documentElement.classList.remove('locked'); if (last) last.focus(); }
+    function show(src, alt) {
+      viewer = document.createElement('div');
+      viewer.className = 'viewer';
+      viewer.setAttribute('role', 'dialog');
+      viewer.setAttribute('aria-label', 'Photo');
+      var img = document.createElement('img'); img.src = src; img.alt = alt || '';
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Close';
+      viewer.appendChild(img); viewer.appendChild(b);
+      viewer.addEventListener('click', close);
+      document.body.appendChild(viewer);
+      document.documentElement.classList.add('locked');
+      b.focus();
+    }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.querySelectorAll('.arch').forEach(function (a) {
+      var img = a.querySelector('img');
+      if (!img) return;
+      a.classList.add('zoomable'); a.tabIndex = 0; a.setAttribute('role', 'button');
+      a.setAttribute('aria-label', 'View photo larger');
+      function go() { last = a; show(img.currentSrc || img.src, img.alt); }
+      a.addEventListener('click', go);
+      a.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+  })();
+
+  // Closing line: wrap each word so it can appear one after another.
+  (function () {
+    var p = document.querySelector('.close p');
+    if (!p) return;
+    var i = 0;
+    function wrap(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var sp = document.createElement('span'); sp.className = 'w'; sp.textContent = part;
+            sp.style.transitionDelay = (i++ * 0.09) + 's';
+            frag.appendChild(sp);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) { wrap(n); }
+      });
+    }
+    wrap(p);
+  })();
+
+  // Scroll reveal. Only elements below the first screen are hidden, so the page is complete at rest.
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  items.forEach(function (el) {
+    if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('pre'); io.observe(el); }
+  });
+})();
+</script>
+</body>
+</html>
